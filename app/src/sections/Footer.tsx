@@ -107,18 +107,18 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://wa.me/19843789320"
+                    href="https://wa.me/13436002994"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 font-inter text-[14px] text-[#9AA0A6] hover:text-white transition-colors"
                   >
                     <WhatsAppIcon className="w-3.5 h-3.5 fill-[#168A5A]" />
-                    +1 (984) 378-9320
+                    +1 (343) 600-2994
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://wa.me/19843789320"
+                    href="https://wa.me/13436002994"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 font-inter text-[14px] text-[#9AA0A6] hover:text-white transition-colors"
