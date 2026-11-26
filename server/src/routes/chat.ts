@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { POLARGUARD_SYSTEM_PROMPT } from '../knowledge/system_prompt.js';
+import { POLARSHIELD_SYSTEM_PROMPT } from '../knowledge/system_prompt.js';
 
 const router = Router();
 
@@ -12,7 +12,7 @@ router.post('/chat', async (req, res, next) => {
     const xaiApiKey = process.env.XAI_API_KEY ? process.env.XAI_API_KEY.trim() : '';
     if (xaiApiKey) {
       const grokMessages = [
-        { role: 'system', content: POLARGUARD_SYSTEM_PROMPT },
+        { role: 'system', content: POLARSHIELD_SYSTEM_PROMPT },
         ...rawMessages
           .map((m: any) => {
             const content = String(m.text || m.content || '').trim();
@@ -88,7 +88,7 @@ router.post('/chat', async (req, res, next) => {
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 systemInstruction: {
-                  parts: [{ text: POLARGUARD_SYSTEM_PROMPT }],
+                  parts: [{ text: POLARSHIELD_SYSTEM_PROMPT }],
                 },
                 contents,
                 generationConfig: {

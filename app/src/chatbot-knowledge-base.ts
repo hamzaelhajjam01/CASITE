@@ -907,7 +907,7 @@ OPTION 1 - PHONE:
    • Confirmation emailed
 
 OPTION 2 - EMAIL:
-   📧 Email: support@PolarShield.ca
+   📧 Email: contact@polarshieldbrokerage.ca
    • Subject: "Cancel Policy [Your Policy #]"
    • Confirm 24-48 hour processing
 
@@ -998,7 +998,7 @@ Get your quote and see your savings!`,
    Saturdays: 10 AM - 4 PM MT
 
 📧 EMAIL:
-   support@PolarShield.ca
+   contact@polarshieldbrokerage.ca
    Response time: 24-48 hours
 
 💬 LIVE CHAT (Website):
@@ -1058,12 +1058,12 @@ Have a question? Reach out - we're here to help!`,
 ✓ IF YOU WANT TO RENEW:
    1. Call: +1 (984) 378-9320
    2. Online: Policy management portal
-   3. Email: support@PolarShield.ca
+   3. Email: contact@polarshieldbrokerage.ca
 
 ❌ IF YOU WANT TO CANCEL:
    1. Call: +1 (984) 378-9320
    2. Online: Policy management
-   3. Email: support@PolarShield.ca
+   3. Email: contact@polarshieldbrokerage.ca
    → Easy process, no penalties!
 
 What can I help you with today?`,

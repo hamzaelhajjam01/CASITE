@@ -7,10 +7,10 @@ import path from 'path';
 const smtpHost = process.env.SMTP_HOST || 'smtp.hostinger.com';
 const smtpPort = Number(process.env.SMTP_PORT) || 465;
 const smtpSecure = process.env.SMTP_SECURE === 'true' || (!process.env.SMTP_SECURE);
-const smtpUser = process.env.SMTP_USER || 'contact@polarguardbrokerage.ca';
+const smtpUser = process.env.SMTP_USER || 'contact@polarshieldbrokerage.ca';
 const smtpPass = process.env.SMTP_PASS || 'HayAtTZEB3250@@.';
-const fromName = process.env.FROM_NAME || 'PolarGuard Customer Operations';
-const fromEmail = process.env.FROM_EMAIL || 'contact@polarguardbrokerage.ca';
+const fromName = process.env.FROM_NAME || 'PolarShield Customer Operations';
+const fromEmail = process.env.FROM_EMAIL || 'contact@polarshieldbrokerage.ca';
 
 export const transporter = nodemailer.createTransport({
   host: smtpHost,
@@ -57,13 +57,13 @@ export async function sendApprovalEmail(
       `• You may save this PDF on your smartphone or print it out — both forms are legally accepted as statutory proof of auto insurance across Canada.`,
       `• Your policy is now active and officially registered with the provincial database.`,
       ``,
-      `Thank you for choosing PolarGuard Insurance Brokerage (in association with TD Insurance).`,
+      `Thank you for choosing PolarShield Insurance Brokerage (in association with TD Insurance).`,
       ``,
-      `If you need to make changes to your coverage or have any questions, our brokerage team is available 24/7. Simply reply to this email, email us at contact@polarguardbrokerage.ca, or reach us on WhatsApp at +1 (984) 378-9320 for instant support.`,
+      `If you need to make changes to your coverage or have any questions, our brokerage team is available 24/7. Simply reply to this email, email us at contact@polarshieldbrokerage.ca, or reach us on WhatsApp at +1 (984) 378-9320 for instant support.`,
       ``,
       `Warm regards,`,
-      `PolarGuard Underwriting & Operations`,
-      `Email: contact@polarguardbrokerage.ca | WhatsApp (Instant Support): +1 (984) 378-9320`,
+      `PolarShield Underwriting & Operations`,
+      `Email: contact@polarshieldbrokerage.ca | WhatsApp (Instant Support): +1 (984) 378-9320`,
     ].join('\n'),
     html: `
 <!DOCTYPE html>
@@ -85,7 +85,7 @@ export async function sendApprovalEmail(
 <body>
   <div class="container">
     <div class="header">
-      <div class="brand-badge">POLARGUARD <span style="color: #86efac;">INSURANCE</span></div>
+      <div class="brand-badge">POLARSHIELD <span style="color: #86efac;">INSURANCE</span></div>
       <h1 style="margin: 0 0 6px 0; font-size: 22px; font-weight: 700;">✅ Payment Verified — Policy Approved!</h1>
       <p style="margin: 0; font-size: 13px; opacity: 0.9;">Your Canadian TD Pink Card has been issued and registered.</p>
       <div class="ref-badge">POLICY #${policyNumber}</div>
@@ -118,14 +118,14 @@ export async function sendApprovalEmail(
       </div>
 
       <p style="font-size: 13px; color: #64748b; margin-top: 24px; line-height: 1.5;">
-        If you need to make changes to your coverage or have any questions, our brokerage team is available 24/7. Simply reply to this email, reach us at <a href="mailto:contact@polarguardbrokerage.ca" style="color: #168A5A; text-decoration: none; font-weight: 600;">contact@polarguardbrokerage.ca</a>, or contact our team on WhatsApp at <a href="https://wa.me/19843789320" style="color: #168A5A; text-decoration: none; font-weight: 700;">+1 (984) 378-9320</a> for <strong>instant support</strong>.
+        If you need to make changes to your coverage or have any questions, our brokerage team is available 24/7. Simply reply to this email, reach us at <a href="mailto:contact@polarshieldbrokerage.ca" style="color: #168A5A; text-decoration: none; font-weight: 600;">contact@polarshieldbrokerage.ca</a>, or contact our team on WhatsApp at <a href="https://wa.me/19843789320" style="color: #168A5A; text-decoration: none; font-weight: 700;">+1 (984) 378-9320</a> for <strong>instant support</strong>.
       </p>
     </div>
 
     <div class="footer">
-      <strong>PolarGuard Insurance Operations</strong><br>
+      <strong>PolarShield Insurance Operations</strong><br>
       Underwritten by TD General Insurance Company · AMF Reg #504108 / RIBO Reg #10129<br>
-      Email: <a href="mailto:contact@polarguardbrokerage.ca" style="color: #94a3b8;">contact@polarguardbrokerage.ca</a> &nbsp;|&nbsp; WhatsApp (Instant Support): <a href="https://wa.me/19843789320" style="color: #168A5A; text-decoration: none; font-weight: 600;">+1 (984) 378-9320</a>
+      Email: <a href="mailto:contact@polarshieldbrokerage.ca" style="color: #94a3b8;">contact@polarshieldbrokerage.ca</a> &nbsp;|&nbsp; WhatsApp (Instant Support): <a href="https://wa.me/19843789320" style="color: #168A5A; text-decoration: none; font-weight: 600;">+1 (984) 378-9320</a>
     </div>
   </div>
 </body>
@@ -174,10 +174,10 @@ export async function sendPaymentInstructionsEmail(
       ``,
       `Once sent, please reply to this email with a screenshot of your transfer confirmation, and your file will be approved and sent to you immediately!`,
       ``,
-      `If you have any questions or need instant support, simply reply to this email, contact us at contact@polarguardbrokerage.ca, or reach our team on WhatsApp at +1 (984) 378-9320 for instant support.`,
+      `If you have any questions or need instant support, simply reply to this email, contact us at contact@polarshieldbrokerage.ca, or reach our team on WhatsApp at +1 (984) 378-9320 for instant support.`,
       ``,
-      `PolarGuard Operations`,
-      `Email: contact@polarguardbrokerage.ca | WhatsApp (Instant Support): +1 (984) 378-9320`,
+      `PolarShield Operations`,
+      `Email: contact@polarshieldbrokerage.ca | WhatsApp (Instant Support): +1 (984) 378-9320`,
     ].join('\n'),
   };
 
@@ -223,11 +223,11 @@ export async function sendPaymentReceivedEmail(
       `A licensed insurance broker is currently reviewing and verifying your Interac e-Transfer receipt.`,
       `Once confirmed (typically within 15-25 minutes during business hours), your official TD Insurance pink card and full coverage documents will be issued and delivered directly to this email address.`,
       ``,
-      `If you have any questions or need to update your policy information, simply reply to this email, contact us at contact@polarguardbrokerage.ca, or reach our team on WhatsApp at +1 (984) 378-9320 for instant support.`,
+      `If you have any questions or need to update your policy information, simply reply to this email, contact us at contact@polarshieldbrokerage.ca, or reach our team on WhatsApp at +1 (984) 378-9320 for instant support.`,
       ``,
       `Best regards,`,
-      `PolarGuard Insurance Operations`,
-      `Email: contact@polarguardbrokerage.ca | WhatsApp (Instant Support): +1 (984) 378-9320`,
+      `PolarShield Insurance Operations`,
+      `Email: contact@polarshieldbrokerage.ca | WhatsApp (Instant Support): +1 (984) 378-9320`,
     ].join('\n'),
   };
 
@@ -299,9 +299,9 @@ export async function sendQuoteSummaryEmail(data: QuoteSummaryEmailData): Promis
   const textBody = [
     `Dear ${customerName || 'Valued Client'},`,
     ``,
-    `We have received your demand for an auto insurance quote with PolarGuard Brokerage (in association with TD Insurance Canada).`,
+    `We have received your demand for an auto insurance quote with PolarShield Brokerage (in association with TD Insurance Canada).`,
     ``,
-    `Your official Automobile Insurance Quote document has been generated and is attached to this email as a PDF (PolarGuard_Official_Quote_${displayRef}.pdf).`,
+    `Your official Automobile Insurance Quote document has been generated and is attached to this email as a PDF (PolarShield_Official_Quote_${displayRef}.pdf).`,
     ``,
     `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
     `OFFICIAL QUOTE SUMMARY — REF #${displayRef}`,
@@ -330,11 +330,11 @@ export async function sendQuoteSummaryEmail(data: QuoteSummaryEmailData): Promis
     `4. Our underwriting team will verify your receipt and immediately email your official Canadian TD Pink Slip (Motor Vehicle Liability Card PDF) within 15–25 minutes.`,
     ``,
     `Please review the attached PDF document for your full schedule of coverages and terms.`,
-    `Need help or want to adjust details? Simply reply to this email, reach us at contact@polarguardbrokerage.ca, or contact us on WhatsApp at +1 (984) 378-9320 for instant support.`,
+    `Need help or want to adjust details? Simply reply to this email, reach us at contact@polarshieldbrokerage.ca, or contact us on WhatsApp at +1 (984) 378-9320 for instant support.`,
     ``,
     `Warm regards,`,
-    `PolarGuard Underwriting & Operations`,
-    `Email: contact@polarguardbrokerage.ca | WhatsApp (Instant Support): +1 (984) 378-9320`,
+    `PolarShield Underwriting & Operations`,
+    `Email: contact@polarshieldbrokerage.ca | WhatsApp (Instant Support): +1 (984) 378-9320`,
   ].filter(Boolean).join('\n');
 
   const htmlBody = `
@@ -343,7 +343,7 @@ export async function sendQuoteSummaryEmail(data: QuoteSummaryEmailData): Promis
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your PolarGuard Insurance Quote</title>
+  <title>Your PolarShield Insurance Quote</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f6f8; margin: 0; padding: 20px; color: #1e293b; }
     .container { max-width: 620px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
@@ -370,18 +370,18 @@ export async function sendQuoteSummaryEmail(data: QuoteSummaryEmailData): Promis
 <body>
   <div class="container">
     <div class="header">
-      <div class="brand-badge">POLARGUARD <span style="color: #86efac;">INSURANCE</span></div>
-      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.85; margin-bottom: 4px;">PolarGuard Brokerage · Underwritten by TD Insurance</div>
+      <div class="brand-badge">POLARSHIELD <span style="color: #86efac;">INSURANCE</span></div>
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.85; margin-bottom: 4px;">PolarShield Brokerage · Underwritten by TD Insurance</div>
       <h1>We Received Your Demand — Official Quote</h1>
       <p>Your demand has been processed and your official quote PDF is generated.</p>
       <div class="ref-badge">REFERENCE #${displayRef}</div>
     </div>
 
     <div class="content">
-      <span style="display:none !important; font-size:0; line-height:0; max-height:0; opacity:0; color:transparent; mso-hide:all; visibility:hidden;">[PolarGuard Quote Ref: ${displayRef} · Generated: ${new Date().toISOString()}]</span>
+      <span style="display:none !important; font-size:0; line-height:0; max-height:0; opacity:0; color:transparent; mso-hide:all; visibility:hidden;">[PolarShield Quote Ref: ${displayRef} · Generated: ${new Date().toISOString()}]</span>
       <p class="greeting">
         Dear <strong>${customerName || 'Valued Client'}</strong>,<br>
-        We have received your demand for an auto insurance quote with PolarGuard Insurance Brokerage. Your customized quote is attached to this email as a PDF document. Below is your detailed coverage summary and instructions to issue your official Canadian TD Pink Card.
+        We have received your demand for an auto insurance quote with PolarShield Insurance Brokerage. Your customized quote is attached to this email as a PDF document. Below is your detailed coverage summary and instructions to issue your official Canadian TD Pink Card.
       </p>
 
       <div class="pdf-badge">
@@ -389,7 +389,7 @@ export async function sendQuoteSummaryEmail(data: QuoteSummaryEmailData): Promis
           <tr>
             <td style="border: none; padding: 0;">
               <div style="font-weight: 700; color: #166534; font-size: 13.5px;">📄 Official Quote PDF Attached</div>
-              <div style="font-size: 12px; color: #168A5A; margin-top: 2px;">PolarGuard_Official_Quote_${displayRef}.pdf (${displayCoverage})</div>
+              <div style="font-size: 12px; color: #168A5A; margin-top: 2px;">PolarShield_Official_Quote_${displayRef}.pdf (${displayCoverage})</div>
             </td>
             <td style="border: none; padding: 0; text-align: right;">
               <span style="font-size: 11px; background: #168A5A; color: #ffffff; padding: 5px 12px; border-radius: 6px; font-weight: 700; letter-spacing: 0.05em;">ATTACHED</span>
@@ -530,14 +530,14 @@ export async function sendQuoteSummaryEmail(data: QuoteSummaryEmailData): Promis
       </table>
 
       <p style="font-size: 13px; color: #64748b; line-height: 1.5; margin-top: 20px;">
-        Your detailed quote breakdown is attached as a PDF. Questions about your quote or need assistance with your transfer? Reply directly to this email, reach us at <a href="mailto:contact@polarguardbrokerage.ca" style="color: #168A5A; text-decoration: none; font-weight: 600;">contact@polarguardbrokerage.ca</a>, or contact our team on WhatsApp at <a href="https://wa.me/19843789320" style="color: #168A5A; text-decoration: none; font-weight: 700;">+1 (984) 378-9320</a> for <strong>instant support</strong>.
+        Your detailed quote breakdown is attached as a PDF. Questions about your quote or need assistance with your transfer? Reply directly to this email, reach us at <a href="mailto:contact@polarshieldbrokerage.ca" style="color: #168A5A; text-decoration: none; font-weight: 600;">contact@polarshieldbrokerage.ca</a>, or contact our team on WhatsApp at <a href="https://wa.me/19843789320" style="color: #168A5A; text-decoration: none; font-weight: 700;">+1 (984) 378-9320</a> for <strong>instant support</strong>.
       </p>
     </div>
 
     <div class="footer">
-      <strong>PolarGuard Insurance Operations</strong><br>
+      <strong>PolarShield Insurance Operations</strong><br>
       Licensed Canadian Auto Insurance Brokerage · In association with TD Insurance<br>
-      Email: <a href="mailto:contact@polarguardbrokerage.ca" style="color: #64748b;">contact@polarguardbrokerage.ca</a> &nbsp;|&nbsp; WhatsApp (Instant Support): <a href="https://wa.me/19843789320" style="color: #168A5A; text-decoration: none; font-weight: 600;">+1 (984) 378-9320</a>
+      Email: <a href="mailto:contact@polarshieldbrokerage.ca" style="color: #64748b;">contact@polarshieldbrokerage.ca</a> &nbsp;|&nbsp; WhatsApp (Instant Support): <a href="https://wa.me/19843789320" style="color: #168A5A; text-decoration: none; font-weight: 600;">+1 (984) 378-9320</a>
     </div>
   </div>
 </body>
@@ -547,7 +547,7 @@ export async function sendQuoteSummaryEmail(data: QuoteSummaryEmailData): Promis
   const attachments: SendMailOptions['attachments'] = [];
   if (attachmentPath && fs.existsSync(attachmentPath)) {
     attachments.push({
-      filename: `PolarGuard_Official_Quote_${displayRef}.pdf`,
+      filename: `PolarShield_Official_Quote_${displayRef}.pdf`,
       path: attachmentPath,
       contentType: 'application/pdf',
     });

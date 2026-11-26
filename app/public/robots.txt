@@ -29,6 +29,6 @@ Allow: /
 
 # LLM Standard Content Summary
 # https://llmstxt.org/
-# https://polarguardbrokerage.ca/llms.txt
+# https://polarshieldbrokerage.ca/llms.txt
 
-Sitemap: https://polarguardbrokerage.ca/sitemap.xml
+Sitemap: https://polarshieldbrokerage.ca/sitemap.xml

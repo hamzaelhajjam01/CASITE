@@ -53,13 +53,13 @@ export default function WhyChoose() {
   }, []);
 
   return (
-    <section id="why-polarguard" ref={ref} className="bg-pg-bg py-24 lg:py-[120px]">
+    <section id="why-polarshield" ref={ref} className="bg-pg-bg py-24 lg:py-[120px]">
       <div className="max-w-container mx-auto px-6 lg:px-12">
 
         {/* Header */}
         <div className={`text-center mb-14 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
           <p className="font-inter text-[12px] uppercase tracking-[0.2em] text-pg-text-secondary mb-4">
-            Why PolarGuard
+            Why PolarShield
           </p>
           <h2 className="font-satoshi font-semibold text-pg-text-primary text-[32px] sm:text-[36px] lg:text-[40px] leading-[1.15] max-w-[600px] mx-auto">
             A premium brokerage experience, built around your VIN

@@ -646,7 +646,7 @@ export default function AdminDashboard() {
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
               </svg>
             </div>
-            <span className="font-satoshi font-semibold text-[#111] text-[16px]">PolarGuard Admin</span>
+            <span className="font-satoshi font-semibold text-[#111] text-[16px]">PolarShield Admin</span>
             <span className="font-inter text-[12px] text-white bg-[#168A5A] px-2 py-0.5 rounded-full">Dashboard</span>
           </div>
           <button onClick={logout} className="font-inter text-[13px] text-[#5F6368] hover:text-[#111] transition-colors">

@@ -40,7 +40,7 @@ export default function CTABanner() {
           {/* Left: Text */}
           <div>
             <h2 className="font-satoshi font-medium text-white text-[28px] sm:text-[36px] lg:text-[44px] leading-[1.15] tracking-[-0.01em]">
-              Join 15,000+ Canadian drivers who trust PolarGuard
+              Join 15,000+ Canadian drivers who trust PolarShield
             </h2>
             <p className="mt-4 font-inter text-white/70 text-base leading-relaxed">
               Get a quote in under 3 minutes. No commitment, no pressure — just honest Canadian coverage.

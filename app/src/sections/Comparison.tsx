@@ -74,7 +74,7 @@ export default function Comparison() {
             The smarter way to insure your vehicle
           </h2>
           <p className="mt-4 font-inter text-white/60 text-base leading-relaxed max-w-[560px] mx-auto">
-            PolarGuard offers modern coverage with transparent pricing, digital-first service, and rewards for safe driving. See how we compare to traditional insurers.
+            PolarShield offers modern coverage with transparent pricing, digital-first service, and rewards for safe driving. See how we compare to traditional insurers.
           </p>
         </div>
 
@@ -89,7 +89,7 @@ export default function Comparison() {
               Traditional Insurers
             </div>
             <div className="px-6 py-5 font-inter font-semibold text-white text-[15px] border-l-[3px] border-l-pg-accent">
-              PolarGuard
+              PolarShield
             </div>
           </div>
 

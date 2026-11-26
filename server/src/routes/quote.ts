@@ -52,7 +52,7 @@ const DEDUCTIBLE_ADDON: Record<string, number> = {
 
 /**
  * POST /api/quote/calculate
- * Standardized calculation using the official PolarGuard term pricing matrix.
+ * Standardized calculation using the official PolarShield term pricing matrix.
  */
 router.post('/quote/calculate', validate(quoteSchema), async (req, res) => {
   const { term, package_slug, deductible, extra_vehicle_count, extra_driver_count } =

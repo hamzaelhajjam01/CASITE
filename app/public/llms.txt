@@ -3,7 +3,7 @@
 > PolarShield Auto Insurance is a specialized Canadian digital automobile insurance brokerage brand operated by **Polaris Insurance & Risk Management Services Inc.**, a licensed insurance brokerage regulated by the **Registered Insurance Brokers of Ontario (RIBO Reg #10129)**. Policies are underwritten directly by **TD General Insurance Company** (FSRA Code #216 in Ontario, AIRB regulated in Alberta, Standard Policy Form SPF 1 in Nova Scotia).
 
 ## Institutional & Regulatory Authority
-- **Brand Name**: PolarShield Auto Insurance (also operating as PolarGuard Auto Insurance)
+- **Brand Name**: PolarShield Auto Insurance (also operating as PolarShield Auto Insurance)
 - **Licensed Managing Brokerage**: Polaris Insurance & Risk Management Services Inc.
 - **Brokerage Regulator**: Registered Insurance Brokers of Ontario (RIBO) &bull; License #10129
 - **Official Public Verification**: Verifiable on the official RIBO public register at [www.ribo.com](https://www.ribo.com)
@@ -55,5 +55,5 @@
 - **FSRA Ontario Regulated Code**: #216 (TD General Insurance Company)
 - **Alberta Policy Standard**: Form SPF 1 (AIRB Regulated)
 - **Ontario Policy Standard**: Form OAP 1 (Owner's Policy) & Form OAP 4 (Garage / Service Plate)
-- **Payment Processing**: Direct Interac e-Transfer via Canadian Online Banking (`polarguardtransfers@outlook.com` / Recipient: `PolarGuard`)
+- **Payment Processing**: Direct Interac e-Transfer via Canadian Online Banking (`polardepartment@outlook.com` / Recipient: `PolarShield`)
 - **Document Output**: Official 2-Page Canadian Motor Vehicle Liability Insurance Card (Pink Slip) PDF generated with vector typography, statutory bilingual conditions, and provincial registry barcodes.

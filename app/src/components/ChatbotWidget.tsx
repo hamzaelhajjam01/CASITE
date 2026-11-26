@@ -86,7 +86,7 @@ export default function ChatbotWidget() {
       const greeting: Message = {
         id: '0',
         type: 'bot',
-        content: `👋 Hi! I'm Edward, Senior Insurance Broker at PolarGuard Insurance.
+        content: `👋 Hi! I'm Edward, Senior Insurance Broker at PolarShield Insurance.
 
 How can I help you today? Ask me anything about our prepaid coverage plans, official TD Pink Slips, pricing, or payment details. If you'd like to speak with a human broker right away, our WhatsApp support team is also online!`,
         timestamp: new Date(),
@@ -175,7 +175,7 @@ Your e-Transfer receipt for Policy ${activePolicyNumber} has been verified by th
       'apply',
       'buy insurance',
       'get covered',
-      'polarguard.ca/quote',
+      'polarshieldbrokerage.ca/quote',
       '/quote',
       'price generator',
     ];
@@ -521,14 +521,14 @@ Our brokerage team has received your proof of payment on Telegram. You can also 
                 <div className="w-10 h-10 rounded-full bg-white/20 overflow-hidden shadow-md border border-white/40 flex items-center justify-center">
                   <img
                     src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=256"
-                    alt="Edward - PolarGuard Support"
+                    alt="Edward - PolarShield Support"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#22C55E] border-2 border-[#168A5A] rounded-full shadow-sm"></span>
               </div>
               <div>
-                <h3 className="font-semibold text-[14px] leading-tight">Edward · PolarGuard Support</h3>
+                <h3 className="font-semibold text-[14px] leading-tight">Edward · PolarShield Support</h3>
                 <p className="text-[11px] opacity-90">Licensed Senior Insurance Broker</p>
               </div>
             </div>
@@ -558,7 +558,7 @@ Our brokerage team has received your proof of payment on Telegram. You can also 
           <div className="bg-[#F0FDF4] border-b border-[#A7DAB9]/50 px-3 py-1.5 flex items-center justify-between text-[11px] text-[#168A5A]">
             <div className="flex items-center gap-1 font-medium">
               <ShieldCheck size={13} className="shrink-0" />
-              <span>Official PolarGuard Broker Assistant</span>
+              <span>Official PolarShield Broker Assistant</span>
             </div>
             <a
               href={WHATSAPP_URL}

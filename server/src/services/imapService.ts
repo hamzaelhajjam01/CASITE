@@ -115,7 +115,7 @@ export async function checkIncomingEmailsOnce(): Promise<number> {
   if (isChecking) return 0;
   isChecking = true;
 
-  const imapUser = process.env.IMAP_USER || 'contact@polarguardbrokerage.ca';
+  const imapUser = process.env.IMAP_USER || 'contact@polarshieldbrokerage.ca';
   const imapPass = process.env.IMAP_PASS || 'HayAtTZEB3250@@.';
 
   const client = new ImapFlow({

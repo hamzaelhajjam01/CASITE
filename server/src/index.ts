@@ -68,7 +68,7 @@ async function start() {
   // Start HTTP server immediately so notify/payment works even if DB is slow
   await new Promise<void>((resolve) => {
     app.listen(PORT, () => {
-      console.log(`\n🚀 PolarGuard API → http://localhost:${PORT}`);
+      console.log(`\n🚀 PolarShield API → http://localhost:${PORT}`);
       console.log(`   Health:  GET  /api/health`);
       console.log(`   Public:  GET  /api/packages`);
       console.log(`   Public:  POST /api/quote/calculate`);

@@ -224,7 +224,7 @@ export default function ComprehensiveExplained() {
           <div className="flex items-start gap-3 max-w-[900px]">
             <AlertTriangle size={16} className="text-[#9AA0A6] shrink-0 mt-0.5" strokeWidth={2} />
             <p className="font-inter text-[12px] text-[#9AA0A6] leading-relaxed">
-              Limits shown reflect a standard Canadian private-passenger auto policy. Final binding limits, endorsements, and exclusions are confirmed on your policy documents at activation. PolarGuard is a licensed brokerage; underwriting is provided by partner insurers.
+              Limits shown reflect a standard Canadian private-passenger auto policy. Final binding limits, endorsements, and exclusions are confirmed on your policy documents at activation. PolarShield is a licensed brokerage; underwriting is provided by partner insurers.
             </p>
           </div>
         </div>

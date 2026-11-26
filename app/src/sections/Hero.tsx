@@ -104,7 +104,7 @@ export default function Hero() {
           <div className="flex justify-center lg:justify-end" style={{ transform: 'rotate(-2deg)' }}>
             <img
               src="/images/quote-card-new.png?v=1"
-              alt="PolarGuard quote preview showing $389 CAD prepaid 3-month policy with full coverage, driver verified, and same-day activation"
+              alt="PolarShield quote preview showing $389 CAD prepaid 3-month policy with full coverage, driver verified, and same-day activation"
               className="w-full max-w-[340px] lg:max-w-[400px] xl:max-w-[420px] h-auto"
               style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.25))' }}
               loading="eager"

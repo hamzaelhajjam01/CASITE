@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { login } from '../../api/admin';
 
 export default function AdminLogin() {
-  const [email, setEmail]       = useState('admin@polarguard.ca');
+  const [email, setEmail]       = useState('admin@polarshieldbrokerage.ca');
   const [password, setPassword] = useState('');
   const [error, setError]       = useState('');
   const [loading, setLoading]   = useState(false);
@@ -34,7 +34,7 @@ export default function AdminLogin() {
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             </svg>
           </div>
-          <h1 className="font-satoshi font-semibold text-white text-[24px]">PolarGuard Admin</h1>
+          <h1 className="font-satoshi font-semibold text-white text-[24px]">PolarShield Admin</h1>
           <p className="font-inter text-white/40 text-[14px] mt-1">Sign in to manage packages</p>
         </div>
 
@@ -79,7 +79,7 @@ export default function AdminLogin() {
         </form>
 
         <p className="text-center font-inter text-white/20 text-[12px] mt-6">
-          PolarGuard Insurance — Admin Portal
+          PolarShield Insurance — Admin Portal
         </p>
       </div>
     </div>

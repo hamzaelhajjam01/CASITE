@@ -1,7 +1,7 @@
 {
-  "name": "polarguard-server",
+  "name": "polarshield-server",
   "version": "1.0.0",
-  "description": "PolarGuard Insurance — Admin Backend API",
+  "description": "PolarShield Insurance — Admin Backend API",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",

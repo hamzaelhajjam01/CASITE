@@ -1,4 +1,4 @@
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Mail } from 'lucide-react';
 import ChatbotWidget from '../components/ChatbotWidget';
 import WhatsAppIcon from '../components/icons/WhatsAppIcon';
 
@@ -96,6 +96,15 @@ export default function Footer() {
                 Contact
               </h4>
               <ul className="space-y-3">
+                <li>
+                  <a
+                    href="mailto:contact@polarshieldbrokerage.ca"
+                    className="inline-flex items-center gap-2 font-inter text-[14px] text-[#9AA0A6] hover:text-white transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#168A5A]" />
+                    contact@polarshieldbrokerage.ca
+                  </a>
+                </li>
                 <li>
                   <a
                     href="https://wa.me/19843789320"
