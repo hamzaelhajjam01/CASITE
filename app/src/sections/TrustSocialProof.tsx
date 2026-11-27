@@ -245,7 +245,7 @@ export default function TrustSocialProof() {
         {/* ─── Trust Badge ─── */}
         <div className="flex justify-center mb-10">
           <img
-            src="/images/trust-badge.png"
+            src="/images/trust-badge.png?v=3"
             alt="15,000+ Canadian Drivers Protected shield badge"
             className="w-[110px] sm:w-[120px] h-auto"
             loading="lazy"

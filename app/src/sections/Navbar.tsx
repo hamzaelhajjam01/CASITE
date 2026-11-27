@@ -70,7 +70,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2.5">
           <a href="/" className="flex items-center shrink-0">
             <img
-              src="/images/logo-dark.png?v=2"
+              src="/images/logo-dark.png?v=3"
               alt="PolarShield Insurance"
               className="h-[44px] w-auto"
             />

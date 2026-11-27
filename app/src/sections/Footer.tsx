@@ -40,7 +40,7 @@ export default function Footer() {
               {/* Logo */}
               <a href="#" className="block mb-5">
                 <img
-                  src="/images/logo-white.png?v=2"
+                  src="/images/logo-white.png?v=3"
                   alt="PolarShield Insurance"
                   className="h-[44px] w-auto"
                 />
