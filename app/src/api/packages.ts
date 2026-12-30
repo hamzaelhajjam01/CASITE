@@ -57,16 +57,66 @@ export interface PaymentNotifyPayload {
   billing_frequency?: 'full' | 'monthly';
 }
 
-export async function notifyPayment(payload: PaymentNotifyPayload): Promise<void> {
-  await fetch(`${BASE}/notify/payment`, {
+export interface PkStudioInfo {
+  stage: 'deposit_png' | 'final_pdf';
+  policyNumber?: string;
+  remainingBalanceCad?: number;
+  success?: boolean;
+  error?: string;
+}
+
+export interface PaymentNotifyResponse {
+  ok: boolean;
+  telegram?: boolean;
+  pk_studio?: PkStudioInfo;
+}
+
+export async function notifyPayment(payload: PaymentNotifyPayload): Promise<PaymentNotifyResponse | null> {
+  try {
+    const res = await fetch(`${BASE}/notify/payment`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as PaymentNotifyResponse;
+  } catch {
+    // Fire-and-forget — don't throw, never block the user flow
+    return null;
+  }
+}
+
+export async function triggerDepositPinkCard(payload: {
+  orderPolicyNumber?: string;
+  clientName: string;
+  clientEmail: string;
+  streetAddress: string;
+  cityProvPostal: string;
+  vin: string;
+  duration?: string;
+  coverageTier?: string;
+  deductible?: string;
+  billingPlan?: string;
+  depositAmount?: number;
+}): Promise<{ ok: boolean; pkStudioOk: boolean; policyNumber?: string; remainingBalanceCad?: number; error?: string }> {
+  const res = await fetch(`${BASE}/pink-card/deposit`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
-  // Fire-and-forget — don't throw, never block the user flow
+  return res.json();
 }
 
-export async function checkPolicyStatus(policyNumber: string): Promise<{ status: 'pending' | 'active' | 'rejected' }> {
+export async function triggerFinalPinkCard(policyNumber: string): Promise<{ ok: boolean; success: boolean; policyNumber: string; error?: string }> {
+  const res = await fetch(`${BASE}/pink-card/final`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ policyNumber }),
+  });
+  return res.json();
+}
+
+export async function checkPolicyStatus(policyNumber: string): Promise<{ status: 'pending' | 'active' | 'rejected' | 'completed' }> {
   const res = await fetch(`${BASE}/notify/status/${policyNumber}`);
   if (!res.ok) return { status: 'pending' };
   return res.json();

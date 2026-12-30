@@ -76,3 +76,32 @@ export interface SiteSettings {
 
 export const getSettings    = ()                   => req<SiteSettings>('GET', '/settings');
 export const updateSettings = (b: SiteSettings)    => req<SiteSettings>('PUT', '/admin/settings', b);
+
+// ─── Policies / PK Studio ─────────────────────────────────────────
+export interface AdminPolicy {
+  policy_number: string;
+  status: string;
+  amount: number;
+  customer_name: string;
+  customer_email: string;
+  vin: string;
+  vehicle: string;
+  term: string;
+  coverage_type: string;
+  deductible: string;
+  pk_studio_policy_number?: string;
+  remaining_balance_cad?: number;
+  deposit_amount?: number;
+  pk_studio_stage?: 'deposit_png' | 'final_pdf';
+  pk_studio_error?: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export const getPolicies = () => req<AdminPolicy[]>('GET', '/pink-card/policies');
+export const issueFinalPinkCard = (policyNumber: string) =>
+  req<{ ok: boolean; success: boolean; policyNumber: string; error?: string }>(
+    'POST',
+    '/pink-card/final',
+    { policyNumber }
+  );

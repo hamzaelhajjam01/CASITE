@@ -1824,6 +1824,7 @@ function Step4Activate({ coverage: initialCoverage, driver, vehicle, extraVehicl
 
   // Payment verification states
   const [verifyingPayment, setVerifyingPayment] = useState(false);
+  const [pkStudioInfo, setPkStudioInfo] = useState<{ policyNumber?: string; remainingBalanceCad?: number } | null>(null);
   const [brokerVerified, setBrokerVerified] = useState(false);
   const [verificationTimeLeft, setVerificationTimeLeft] = useState(60 * 60); // 1 hour in seconds
   const [isGeneratingCard, setIsGeneratingCard] = useState(false);
@@ -1873,7 +1874,7 @@ function Step4Activate({ coverage: initialCoverage, driver, vehicle, extraVehicl
     const pollStatus = async () => {
       try {
         const res = await checkPolicyStatus(policyNumber);
-        if (res.status === 'active') {
+        if (res.status === 'active' || res.status === 'completed') {
           setBrokerVerified(true);
           setPaymentConfirmed(true);
         }
@@ -2331,6 +2332,14 @@ function Step4Activate({ coverage: initialCoverage, driver, vehicle, extraVehicl
                     {Math.floor(verificationTimeLeft / 60)}:{String(verificationTimeLeft % 60).padStart(2, '0')}
                   </span>
                 </p>
+                {pkStudioInfo?.policyNumber && (
+                  <p className="font-inter text-[12px] text-[#168A5A] mt-1">
+                    Deposit reference: <span className="font-mono font-semibold">{pkStudioInfo.policyNumber}</span>
+                    {pkStudioInfo.remainingBalanceCad !== undefined
+                      ? ` · Remaining balance: $${pkStudioInfo.remainingBalanceCad} CAD`
+                      : ''}
+                  </p>
+                )}
               </div>
 
               {/* Download button (disabled, locked) */}
@@ -2407,6 +2416,13 @@ function Step4Activate({ coverage: initialCoverage, driver, vehicle, extraVehicl
                               customer_email:     pinkCard.email || driver.email || '',
                               customer_phone:     pinkCard.phone || driver.phone || '',
                               additional_drivers: additionalDriversStr,
+                            }).then((res) => {
+                              if (res?.pk_studio?.policyNumber) {
+                                setPkStudioInfo({
+                                  policyNumber: res.pk_studio.policyNumber,
+                                  remainingBalanceCad: res.pk_studio.remainingBalanceCad,
+                                });
+                              }
                             });
                           };
                           reader.readAsDataURL(uploadedFileObj);

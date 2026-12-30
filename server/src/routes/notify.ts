@@ -200,7 +200,7 @@ router.post('/payment', validate(notifySchema), async (req, res, next) => {
         cityProvPostal,
         vin: d.vin || existingPolicy?.vin || '',
         duration: d.term || existingPolicy?.term || '1m',
-        coverageTier: d.coverage_type || existingPolicy?.coverage_type || 'basic',
+        coverageTier: (d.coverage_type || existingPolicy?.coverage_type || 'basic').toLowerCase(),
         deductible: d.deductible || existingPolicy?.deductible || '1000',
         billingPlan: billingFreq === 'monthly' ? 'monthly' : 'prepaid',
         depositAmount: 10,

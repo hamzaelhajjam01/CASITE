@@ -5,7 +5,8 @@ import {
   getPricingRules, updatePricingRule, deletePricingRule, createPricingRule,
   getCoverageRows, updateCoverageRow, deleteCoverageRow, createCoverageRow,
   getSettings, updateSettings,
-  type Package, type PricingRule, type CoverageRow, type SiteSettings,
+  getPolicies, issueFinalPinkCard,
+  type Package, type PricingRule, type CoverageRow, type SiteSettings, type AdminPolicy,
 } from '../../api/admin';
 
 // ─── Auth guard ────────────────────────────────────────────────────
@@ -615,11 +616,141 @@ function SettingsTab() {
   );
 }
 
+// ─── Policies / PK Studio Tab ─────────────────────────────────────
+function PoliciesTab() {
+  const [policies, setPolicies] = useState<AdminPolicy[]>([]);
+  const [loading, setLoading]   = useState(true);
+  const [issuing, setIssuing]   = useState<string | null>(null);
+  const [toast, setToast]       = useState('');
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try { setPolicies(await getPolicies()); }
+    catch { setPolicies([]); }
+    finally { setLoading(false); }
+  }, []);
+
+  useEffect(() => { load(); }, [load]);
+
+  function showToast(msg: string) {
+    setToast(msg);
+    setTimeout(() => setToast(''), 4000);
+  }
+
+  async function handleIssueFinalPdf(p: AdminPolicy) {
+    const targetPolicy = p.pk_studio_policy_number || p.policy_number;
+    setIssuing(p.policy_number);
+    try {
+      const res = await issueFinalPinkCard(targetPolicy);
+      if (res.success) {
+        showToast(`Final PDF issued for ${targetPolicy}`);
+        await load();
+      } else {
+        showToast(res.error || 'PK Studio did not return success=true');
+      }
+    } catch (e: unknown) {
+      showToast(e instanceof Error ? e.message : 'Failed to issue final PDF');
+    } finally {
+      setIssuing(null);
+    }
+  }
+
+  if (loading) return <div className="text-[#5F6368] font-inter text-[14px] py-12 text-center">Loading…</div>;
+
+  return (
+    <div className="space-y-4">
+      {toast && (
+        <div className="fixed top-6 right-6 bg-[#168A5A] text-white font-inter text-[14px] font-medium px-5 py-3 rounded-[10px] shadow-lg z-50 transition-all">
+          {toast}
+        </div>
+      )}
+
+      <div className="bg-white border border-[#E6E8EB] rounded-[16px] overflow-x-auto">
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="border-b border-[#E6E8EB] bg-[#F7F7F5] font-inter text-[11px] font-semibold uppercase tracking-[0.08em] text-[#5F6368]">
+              <th className="px-4 py-3">Policy</th>
+              <th className="px-4 py-3">Customer</th>
+              <th className="px-4 py-3">Amount</th>
+              <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">PK Studio</th>
+              <th className="px-4 py-3 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#E6E8EB] font-inter text-[13px] text-[#111]">
+            {policies.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="px-4 py-8 text-center text-[#5F6368]">No policies found yet.</td>
+              </tr>
+            ) : policies.map((p) => (
+              <tr key={p.policy_number}>
+                <td className="px-4 py-3 font-mono text-[12px]">{p.policy_number}</td>
+                <td className="px-4 py-3">
+                  <div className="font-medium">{p.customer_name || '—'}</div>
+                  <div className="text-[12px] text-[#5F6368]">{p.customer_email || ''}</div>
+                </td>
+                <td className="px-4 py-3">
+                  ${p.amount} CAD
+                  {p.remaining_balance_cad !== undefined && (
+                    <div className="text-[11px] text-[#5F6368]">Rem: ${p.remaining_balance_cad} CAD</div>
+                  )}
+                </td>
+                <td className="px-4 py-3">
+                  <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                    p.status === 'completed' || p.status === 'active'
+                      ? 'bg-[#168A5A]/15 text-[#168A5A]'
+                      : p.status === 'rejected'
+                      ? 'bg-red-100 text-red-600'
+                      : 'bg-gray-100 text-gray-600'
+                  }`}>
+                    {p.status}
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-[12px]">
+                  {p.pk_studio_policy_number ? (
+                    <div>
+                      <div className="font-mono">{p.pk_studio_policy_number}</div>
+                      <div className="text-[11px] text-[#5F6368]">{p.pk_studio_stage || '—'}</div>
+                    </div>
+                  ) : (
+                    <span className="text-[#9AA0A6]">—</span>
+                  )}
+                  {p.pk_studio_error && (
+                    <div className="text-[11px] text-red-500 max-w-[180px] truncate" title={p.pk_studio_error}>
+                      {p.pk_studio_error}
+                    </div>
+                  )}
+                </td>
+                <td className="px-4 py-3 text-right">
+                  {p.pk_studio_stage === 'final_pdf' ? (
+                    <span className="text-[12px] text-[#168A5A] font-medium">Issued</span>
+                  ) : p.pk_studio_policy_number ? (
+                    <button
+                      onClick={() => handleIssueFinalPdf(p)}
+                      disabled={issuing === p.policy_number}
+                      className="px-3 py-1.5 bg-[#168A5A] text-white text-[12px] font-semibold rounded-[8px] hover:bg-[#1a9e67] disabled:opacity-50 transition-colors"
+                    >
+                      {issuing === p.policy_number ? 'Issuing…' : 'Issue Final PDF'}
+                    </button>
+                  ) : (
+                    <span className="text-[12px] text-[#9AA0A6]">—</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 // ─── Dashboard Shell ──────────────────────────────────────────────
 const TABS = [
   { id: 'packages',  label: 'Packages & Prices' },
   { id: 'pricing',   label: 'Pricing Rules' },
   { id: 'coverage',  label: 'Coverage Rows' },
+  { id: 'policies',  label: 'Policies' },
   { id: 'settings',  label: 'Settings' },
 ] as const;
 
@@ -677,6 +808,7 @@ export default function AdminDashboard() {
         {tab === 'packages'  && <PackagesTab />}
         {tab === 'pricing'   && <PricingRulesTab />}
         {tab === 'coverage'  && <CoverageRowsTab />}
+        {tab === 'policies'  && <PoliciesTab />}
         {tab === 'settings'  && <SettingsTab />}
       </div>
     </div>

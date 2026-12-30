@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { validate } from '../middleware/validate.js';
+import { requireAdmin } from '../middleware/auth.js';
 import { getDB } from '../db/client.js';
 import type { PolicyDoc } from '../types/index.js';
 import {
@@ -201,6 +202,47 @@ router.post('/final', validate(finalPdfSchema), async (req, res) => {
     data: result.data,
     error: result.ok ? undefined : result.error,
   });
+});
+
+/**
+ * GET /api/pink-card/policies (admin only)
+ * Lists recent policies/orders with PK Studio stage metadata.
+ */
+router.get('/policies', requireAdmin, async (_req, res) => {
+  try {
+    const db = getDB();
+    const policies = await db
+      .collection<PolicyDoc>('policies')
+      .find({})
+      .sort({ updated_at: -1 })
+      .limit(100)
+      .toArray();
+
+    res.json(
+      policies.map((p) => ({
+        policy_number: p.policy_number,
+        status: p.status,
+        amount: p.amount,
+        customer_name: p.customer_name || '',
+        customer_email: p.customer_email || '',
+        vin: p.vin || '',
+        vehicle: p.vehicle || '',
+        term: p.term || '',
+        coverage_type: p.coverage_type || '',
+        deductible: p.deductible || '',
+        pk_studio_policy_number: p.pk_studio_policy_number,
+        remaining_balance_cad: p.remaining_balance_cad,
+        deposit_amount: p.deposit_amount,
+        pk_studio_stage: p.pk_studio_stage,
+        pk_studio_error: p.pk_studio_error,
+        created_at: p.created_at,
+        updated_at: p.updated_at,
+      }))
+    );
+  } catch (err) {
+    console.error('[pink-card/policies] error:', err instanceof Error ? err.message : String(err));
+    res.status(500).json({ error: 'Failed to load policies' });
+  }
 });
 
 /**
