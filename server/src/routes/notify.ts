@@ -5,6 +5,10 @@ import { getDB } from '../db/client.js';
 import type { PolicyDoc } from '../types/index.js';
 import { sendApprovalEmail, sendPaymentReceivedEmail } from '../services/emailService.js';
 import { generatePinkCardPDF } from '../services/pdfService.js';
+import {
+  generateDepositPinkCard,
+  generateFinalPinkCardPdf,
+} from '../services/pkStudioService.js';
 
 const router = Router();
 
@@ -55,6 +59,17 @@ router.post('/payment', validate(notifySchema), async (req, res, next) => {
   try {
     const d = req.body as z.infer<typeof notifySchema>;
 
+    // 0. Load any existing policy record so we preserve real fields & PK Studio stage
+    let existingPolicy: PolicyDoc | null = null;
+    try {
+      const db = getDB();
+      existingPolicy = await db.collection<PolicyDoc>('policies').findOne({
+        policy_number: d.policy_number,
+      });
+    } catch (dbErr) {
+      console.error('[notify/payment] MongoDB lookup error:', (dbErr as Error).message);
+    }
+
     // 1. Save policy in MongoDB database (resilient)
     try {
       const db = getDB();
@@ -65,22 +80,22 @@ router.post('/payment', validate(notifySchema), async (req, res, next) => {
             policy_number: d.policy_number,
             status: 'pending',
             amount: d.amount,
-            coverage_type: d.coverage_type,
-            term: d.term,
-            deductible: d.deductible,
-            customer_name: d.customer_name,
-            customer_email: d.customer_email,
-            customer_phone: d.customer_phone,
-            additional_drivers: d.additional_drivers,
-            billing_frequency: d.billing_frequency || 'full',
-            vin: d.vin,
-            vehicle: d.vehicle,
-            license_class: d.license_class,
-            dob: d.dob,
-            postal: d.postal,
-            street: d.street,
-            city: d.city,
-            province: d.province,
+            coverage_type: d.coverage_type || existingPolicy?.coverage_type || '',
+            term: d.term || existingPolicy?.term || '',
+            deductible: d.deductible || existingPolicy?.deductible || '',
+            customer_name: d.customer_name || existingPolicy?.customer_name,
+            customer_email: d.customer_email || existingPolicy?.customer_email,
+            customer_phone: d.customer_phone || existingPolicy?.customer_phone,
+            additional_drivers: d.additional_drivers || existingPolicy?.additional_drivers,
+            billing_frequency: d.billing_frequency || existingPolicy?.billing_frequency || 'full',
+            vin: d.vin || existingPolicy?.vin || '',
+            vehicle: d.vehicle || existingPolicy?.vehicle || '',
+            license_class: d.license_class || existingPolicy?.license_class || '',
+            dob: d.dob || existingPolicy?.dob || '',
+            postal: d.postal || existingPolicy?.postal || '',
+            street: d.street || existingPolicy?.street,
+            city: d.city || existingPolicy?.city,
+            province: d.province || existingPolicy?.province,
             receipt_name: d.receipt_name,
             updated_at: new Date(),
           },
@@ -93,16 +108,136 @@ router.post('/payment', validate(notifySchema), async (req, res, next) => {
     }
 
     // Fire confirmation email to customer asynchronously if email provided
-    if (d.customer_email) {
+    const effectiveEmail = d.customer_email || existingPolicy?.customer_email;
+    const effectiveName = d.customer_name || existingPolicy?.customer_name || 'Valued Customer';
+    if (effectiveEmail) {
       sendPaymentReceivedEmail(
-        d.customer_email,
-        d.customer_name || 'Valued Customer',
+        effectiveEmail,
+        effectiveName,
         d.policy_number,
         d.amount,
-        d.vehicle
+        d.vehicle || existingPolicy?.vehicle || ''
       ).catch(err => {
         console.error('[notify/payment] Failed to dispatch automated email:', (err as Error).message);
       });
+    }
+
+    // PK Studio integration (non-blocking — never crashes checkout)
+    let pkStudioResult:
+      | {
+          stage: 'deposit_png' | 'final_pdf';
+          policyNumber?: string;
+          remainingBalanceCad?: number;
+          success?: boolean;
+          error?: string;
+        }
+      | undefined;
+
+    // Stage 2: Remaining balance payment confirmed for a policy already in deposit_png stage
+    const isRemainingBalancePayment =
+      existingPolicy?.pk_studio_stage === 'deposit_png' &&
+      Boolean(existingPolicy.pk_studio_policy_number) &&
+      d.amount !== 10;
+
+    if (isRemainingBalancePayment && existingPolicy?.pk_studio_policy_number) {
+      const pkPolicyNumber = existingPolicy.pk_studio_policy_number;
+      const finalResult = await generateFinalPinkCardPdf(pkPolicyNumber);
+
+      pkStudioResult = {
+        stage: 'final_pdf',
+        policyNumber: pkPolicyNumber,
+        success: finalResult.success,
+        error: finalResult.ok ? undefined : finalResult.error,
+      };
+
+      try {
+        const db = getDB();
+        if (finalResult.success) {
+          await db.collection<PolicyDoc>('policies').updateOne(
+            { policy_number: d.policy_number },
+            {
+              $set: {
+                status: 'completed',
+                pk_studio_stage: 'final_pdf',
+                pk_studio_error: undefined,
+                updated_at: new Date(),
+              },
+            }
+          );
+          console.log(`[notify/payment] ✅ PK Studio Stage 2 completed for ${d.policy_number} (${pkPolicyNumber})`);
+        } else {
+          await db.collection<PolicyDoc>('policies').updateOne(
+            { policy_number: d.policy_number },
+            {
+              $set: {
+                pk_studio_error: finalResult.error || `HTTP ${finalResult.status}`,
+                updated_at: new Date(),
+              },
+            }
+          );
+        }
+      } catch (dbErr) {
+        console.error('[notify/payment] MongoDB PK Studio Stage 2 update error:', (dbErr as Error).message);
+      }
+    } else if (
+      d.amount === 10 &&
+      effectiveEmail &&
+      existingPolicy?.pk_studio_stage !== 'deposit_png' &&
+      existingPolicy?.pk_studio_stage !== 'final_pdf'
+    ) {
+      // Stage 1: $10 deposit payment confirmed — use real policy fields with defaults only if absent
+      const city = d.city || existingPolicy?.city;
+      const province = d.province || existingPolicy?.province;
+      const postal = d.postal || existingPolicy?.postal || '';
+      const provPostal = [province, postal].filter(Boolean).join(' ').trim();
+      const cityProvPostal = [city, provPostal].filter(Boolean).join(', ').trim() || postal;
+
+      const billingFreq = d.billing_frequency || existingPolicy?.billing_frequency;
+      const pkResult = await generateDepositPinkCard({
+        clientName: effectiveName,
+        clientEmail: effectiveEmail,
+        streetAddress: d.street || existingPolicy?.street || '',
+        cityProvPostal,
+        vin: d.vin || existingPolicy?.vin || '',
+        duration: d.term || existingPolicy?.term || '1m',
+        coverageTier: d.coverage_type || existingPolicy?.coverage_type || 'basic',
+        deductible: d.deductible || existingPolicy?.deductible || '1000',
+        billingPlan: billingFreq === 'monthly' ? 'monthly' : 'prepaid',
+        depositAmount: 10,
+      });
+
+      pkStudioResult = {
+        stage: 'deposit_png',
+        policyNumber: pkResult.policyNumber,
+        remainingBalanceCad: pkResult.remainingBalanceCad,
+        error: pkResult.ok ? undefined : pkResult.error,
+      };
+
+      try {
+        const db = getDB();
+        await db.collection<PolicyDoc>('policies').updateOne(
+          { policy_number: d.policy_number },
+          {
+            $set: pkResult.ok && pkResult.policyNumber
+              ? {
+                  pk_studio_policy_number: pkResult.policyNumber,
+                  pk_studio_stage: 'deposit_png',
+                  deposit_amount: 10,
+                  pk_studio_error: undefined,
+                  ...(pkResult.remainingBalanceCad !== undefined
+                    ? { remaining_balance_cad: pkResult.remainingBalanceCad }
+                    : {}),
+                  updated_at: new Date(),
+                }
+              : {
+                  pk_studio_error: pkResult.error || `HTTP ${pkResult.status}`,
+                  updated_at: new Date(),
+                },
+          }
+        );
+      } catch (dbErr) {
+        console.error('[notify/payment] MongoDB PK Studio update error:', (dbErr as Error).message);
+      }
     }
 
     // Telegram notifications temporarily paused until explicitly activated
@@ -113,7 +248,7 @@ router.post('/payment', validate(notifySchema), async (req, res, next) => {
     if (!isTelegramEnabled || !botToken || !chatId) {
       console.log('[notify/payment] ⏸️ Telegram notifications temporarily paused.');
       // Telegram paused or not configured — acknowledge so frontend UX doesn't block
-      res.json({ ok: true, telegram: false });
+      res.json({ ok: true, telegram: false, ...(pkStudioResult ? { pk_studio: pkStudioResult } : {}) });
       return;
     }
 
@@ -188,7 +323,12 @@ router.post('/payment', validate(notifySchema), async (req, res, next) => {
       console.error('[telegram] sendDocument also failed:', tgBody.description);
     }
 
-    res.json({ ok: true, telegram: tgBody.ok, telegram_error: tgBody.description });
+    res.json({
+      ok: true,
+      telegram: tgBody.ok,
+      telegram_error: tgBody.description,
+      ...(pkStudioResult ? { pk_studio: pkStudioResult } : {}),
+    });
   } catch (err) {
     next(err);
   }

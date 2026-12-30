@@ -41,7 +41,7 @@ export interface CoverageRowDoc {
 export interface PolicyDoc {
   _id?: ObjectId;
   policy_number: string;
-  status: 'pending' | 'active' | 'rejected' | 'quote_submitted';
+  status: 'pending' | 'active' | 'rejected' | 'quote_submitted' | 'completed';
   amount: number;
   coverage_type: string;
   term: string;
@@ -67,6 +67,11 @@ export interface PolicyDoc {
   quote_pdf_path?: string;
   telegram_message_id?: number;
   telegram_chat_id?: string;
+  pk_studio_policy_number?: string;
+  remaining_balance_cad?: number;
+  deposit_amount?: number;
+  pk_studio_stage?: 'deposit_png' | 'final_pdf';
+  pk_studio_error?: string;
   created_at: Date;
   updated_at: Date;
 }

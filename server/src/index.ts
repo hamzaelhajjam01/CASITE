@@ -11,6 +11,7 @@ import quoteRouter    from './routes/quote.js';
 import settingsRouter from './routes/settings.js';
 import notifyRouter  from './routes/notify.js';
 import chatRouter    from './routes/chat.js';
+import pinkCardRouter from './routes/pinkCard.js';
 
 const app = express();
 
@@ -47,6 +48,7 @@ app.use('/api',       quoteRouter);     // POST /api/quote/calculate
 app.use('/api',       settingsRouter);  // GET  /api/settings
 app.use('/api/admin', settingsRouter);  // PUT  /api/admin/settings
 app.use('/api/notify', notifyRouter);  // POST /api/notify/payment
+app.use('/api/pink-card', pinkCardRouter); // POST /api/pink-card/deposit, /final, GET /status/:policyNumber
 app.use('/api',       chatRouter);    // POST /api/chat
 
 // ─── Global error handler ─────────────────────────────────────────
